@@ -1,294 +1,218 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#070d14">
-
-    <title>CLUBMASTER — Build Your Legacy</title>
-
-    <meta name="description" content="CLUBMASTER : créez votre club, gérez votre équipe et construisez votre légende footballistique.">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>CLUBMASTER — Build Your Legacy</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <div class="app">
 
-    <!-- =================================
-         ÉCRAN PRINCIPAL
-    ================================== -->
+    <header class="topbar">
+      <a class="brand" href="#" onclick="showScreen('home')">
+        <span class="brand-mark">C</span>
+        <span>CLUB<span class="gold">MASTER</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="edition">FOOTBALL MANAGEMENT SIMULATOR</span>
+        <span class="online"><i></i> GAME READY</span>
+      </div>
+    </header>
 
-    <main id="app">
+    <main>
 
-        <section class="hero" id="home">
-
-            <!-- NAVIGATION -->
-
-            <header class="topbar">
-
-                <a href="#home" class="brand">
-                    CLUB<span>MASTER</span>
-                </a>
-
-                <div class="status">
-                    FOOTBALL MANAGEMENT EXPERIENCE
-                </div>
-
-                <div class="version">
-                    <span class="online-dot"></span>
-                    VERSION 1.0
-                </div>
-
-            </header>
-
-
-            <!-- CONTENU CENTRAL -->
-
-            <div class="content">
-
-                <div class="eyebrow">
-                    YOUR CLUB. YOUR RULES.
-                </div>
-
-                <h1>
-                    BUILD YOUR<br>
-                    <span>LEGACY.</span>
-                </h1>
-
-                <p class="subtitle">
-                    CREATE · MANAGE · COMPETE · DOMINATE
-                </p>
-
-                <div class="actions">
-
-                    <button
-                        class="primary"
-                        id="newCareerBtn"
-                        type="button"
-                    >
-                        NOUVELLE CARRIÈRE
-                        <span>↗</span>
-                    </button>
-
-                    <button
-                        id="loadCareerBtn"
-                        type="button"
-                    >
-                        CHARGER UNE PARTIE
-                    </button>
-
-                </div>
-
+      <!-- ACCUEIL -->
+      <section id="home" class="screen active">
+        <div class="hero">
+          <div class="hero-content">
+            <div class="eyebrow">THE NEXT GENERATION OF FOOTBALL MANAGEMENT</div>
+            <h1>BUILD<br><span>YOUR LEGACY.</span></h1>
+            <p>
+              Crée ton club, construis ton effectif, maîtrise le mercato
+              et mène ton équipe au sommet du football.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="showScreen('career')">
+                NOUVELLE CARRIÈRE <span>→</span>
+              </button>
+              <button class="btn-secondary" onclick="loadCareer()">
+                CHARGER UNE PARTIE
+              </button>
             </div>
-
-
-            <!-- INFORMATIONS BAS DE PAGE -->
-
-            <footer class="footer">
-
-                <div>CLUBMASTER © 2026</div>
-
-                <div>THE GAME STARTS HERE</div>
-
-                <div>BUILD YOUR FOOTBALL EMPIRE</div>
-
-            </footer>
-
-        </section>
-
-
-        <!-- =================================
-             ÉCRAN DE CRÉATION DE CARRIÈRE
-        ================================== -->
-
-        <section class="game-screen" id="careerScreen" hidden>
-
-            <header class="game-header">
-
-                <a href="#home" class="brand">
-                    CLUB<span>MASTER</span>
-                </a>
-
-                <div class="game-header-label">
-                    NOUVELLE CARRIÈRE
-                </div>
-
-                <button class="back-button" id="backHomeBtn" type="button">
-                    ← RETOUR
-                </button>
-
-            </header>
-
-
-            <div class="career-content">
-
-                <div class="eyebrow">
-                    START YOUR JOURNEY
-                </div>
-
-                <h2>CHOISISSEZ VOTRE DESTIN</h2>
-
-                <p class="career-description">
-                    Votre histoire dans le football commence maintenant.
-                </p>
-
-
-                <div class="career-options">
-
-                    <article class="career-card">
-
-                        <div class="card-number">01</div>
-
-                        <div class="card-icon">⚽</div>
-
-                        <h3>CHOISIR UN CLUB</h3>
-
-                        <p>
-                            Prenez les commandes d'un club existant.
-                            Gérez son effectif, ses finances et ses ambitions.
-                        </p>
-
-                        <button
-                            class="primary"
-                            id="existingClubBtn"
-                            type="button"
-                        >
-                            SÉLECTIONNER UN CLUB →
-                        </button>
-
-                    </article>
-
-
-                    <article class="career-card">
-
-                        <div class="card-number">02</div>
-
-                        <div class="card-icon">✦</div>
-
-                        <h3>CRÉER UN CLUB</h3>
-
-                        <p>
-                            Partez de zéro. Choisissez votre identité,
-                            construisez votre effectif et développez votre club.
-                        </p>
-
-                        <button
-                            class="primary"
-                            id="createClubBtn"
-                            type="button"
-                        >
-                            CRÉER MON CLUB →
-                        </button>
-
-                    </article>
-
-                </div>
-
+            <div class="hero-bottom">
+              <span>CREATE</span><b>·</b><span>MANAGE</span><b>·</b>
+              <span>COMPETE</span><b>·</b><span>DOMINATE</span>
             </div>
+          </div>
+          <div class="hero-number">01</div>
+        </div>
 
-        </section>
+        <div class="home-features">
+          <div><span>01</span><strong>YOUR CLUB</strong><small>Construis ton identité.</small></div>
+          <div><span>02</span><strong>YOUR SQUAD</strong><small>Gère tes joueurs.</small></div>
+          <div><span>03</span><strong>YOUR LEGACY</strong><small>Écris ton histoire.</small></div>
+        </div>
+      </section>
 
+      <!-- NOUVELLE CARRIÈRE -->
+      <section id="career" class="screen">
+        <div class="page-heading">
+          <span class="eyebrow">CAREER MODE / 01</span>
+          <h1>TA <span class="gold">CARRIÈRE.</span></h1>
+          <p>Choisis comment commence ton histoire.</p>
+        </div>
 
-        <!-- =================================
-             FUTUR ÉCRAN DE SÉLECTION DES CLUBS
-        ================================== -->
+        <div class="choice-grid">
+          <article class="choice-card">
+            <div class="choice-index">01 / EXISTING CLUB</div>
+            <div class="choice-icon">♜</div>
+            <h2>REJOINDRE UN CLUB</h2>
+            <p>Prends les commandes d'une équipe existante et écris une nouvelle page de son histoire.</p>
+            <button class="btn-primary" onclick="showScreen('clubs')">CHOISIR UN CLUB →</button>
+          </article>
 
-        <section class="game-screen" id="clubSelectionScreen" hidden>
+          <article class="choice-card">
+            <div class="choice-index">02 / CREATE YOUR CLUB</div>
+            <div class="choice-icon">✦</div>
+            <h2>CRÉER UN CLUB</h2>
+            <p>Imagine ton propre club : nom, ville, couleurs, stade et identité.</p>
+            <button class="btn-primary" onclick="showScreen('create')">CRÉER MON CLUB →</button>
+          </article>
+        </div>
 
-            <header class="game-header">
+        <button class="back-button" onclick="showScreen('home')">← RETOUR À L'ACCUEIL</button>
+      </section>
 
-                <a href="#home" class="brand">
-                    CLUB<span>MASTER</span>
-                </a>
+      <!-- SÉLECTION CLUB -->
+      <section id="clubs" class="screen">
+        <div class="page-heading">
+          <span class="eyebrow">CAREER MODE / CLUB SELECTION</span>
+          <h1>CHOISIS TON <span class="gold">DESTIN.</span></h1>
+          <p>La sélection des clubs sera organisée par championnat.</p>
+        </div>
 
-                <div class="game-header-label">
-                    SÉLECTION DU CLUB
-                </div>
+        <div class="league-grid">
+          <div class="league-card"><span>ENG</span><strong>PREMIER LEAGUE</strong><small>ANGLETERRE</small></div>
+          <div class="league-card"><span>ESP</span><strong>LA LIGA</strong><small>ESPAGNE</small></div>
+          <div class="league-card"><span>ITA</span><strong>SERIE A</strong><small>ITALIE</small></div>
+          <div class="league-card"><span>GER</span><strong>BUNDESLIGA</strong><small>ALLEMAGNE</small></div>
+          <div class="league-card"><span>FRA</span><strong>LIGUE 1</strong><small>FRANCE</small></div>
+          <div class="league-card"><span>EUR</span><strong>EUROPE</strong><small>COMPÉTITIONS</small></div>
+        </div>
 
-                <button class="back-button" id="backCareerBtn" type="button">
-                    ← RETOUR
-                </button>
+        <button class="back-button" onclick="showScreen('career')">← RETOUR</button>
+      </section>
 
-            </header>
+      <!-- CRÉATION CLUB -->
+      <section id="create" class="screen">
+        <div class="page-heading">
+          <span class="eyebrow">CAREER MODE / CLUB CREATION</span>
+          <h1>FONDE TON <span class="gold">CLUB.</span></h1>
+          <p>Tout commence par une identité.</p>
+        </div>
 
-            <div class="career-content">
+        <div class="creation-panel">
+          <label for="clubName">NOM DU CLUB</label>
+          <input id="clubName" type="text" maxlength="35" placeholder="Ex : FC Royal">
 
-                <div class="eyebrow">CHOOSE YOUR TEAM</div>
+          <label for="clubCity">VILLE</label>
+          <input id="clubCity" type="text" maxlength="35" placeholder="Ex : Paris">
 
-                <h2>SÉLECTIONNEZ VOTRE CLUB</h2>
+          <label for="clubShort">ABRÉVIATION</label>
+          <input id="clubShort" type="text" maxlength="3" placeholder="Ex : FCR">
 
-                <p class="career-description">
-                    L'écran de sélection des clubs sera développé dans
-                    la prochaine étape.
-                </p>
+          <label for="clubColor">COULEUR PRINCIPALE</label>
+          <select id="clubColor">
+            <option value="#d4ad61">Or</option>
+            <option value="#ffffff">Blanc</option>
+            <option value="#c62828">Rouge</option>
+            <option value="#2464b4">Bleu</option>
+            <option value="#278451">Vert</option>
+            <option value="#7b48a8">Violet</option>
+          </select>
 
-                <div class="placeholder-panel">
-                    <div class="placeholder-icon">⚽</div>
-                    <h3>LE MONDE DU FOOTBALL VOUS ATTEND</h3>
-                    <p>
-                        Les championnats, clubs et effectifs seront
-                        intégrés ici.
-                    </p>
-                </div>
+          <button class="btn-primary" onclick="createClub()">FONDER MON CLUB →</button>
+          <p id="creationMessage" class="message"></p>
+        </div>
 
-            </div>
+        <button class="back-button" onclick="showScreen('career')">← RETOUR</button>
+      </section>
 
-        </section>
+      <!-- TABLEAU DE BORD -->
+      <section id="dashboard" class="screen">
+        <div class="dashboard-header">
+          <div>
+            <span class="eyebrow">CAREER MODE / YOUR CLUB</span>
+            <h1 id="dashboardClub">MON CLUB</h1>
+            <p id="dashboardCity">Bienvenue dans votre nouvelle aventure.</p>
+          </div>
+          <div class="season-label">SAISON <strong>2026 / 2027</strong></div>
+        </div>
 
+        <div class="dashboard-grid">
+          <article class="dashboard-card featured">
+            <span>MON EFFECTIF</span>
+            <strong>—</strong>
+            <small>Joueurs sous contrat</small>
+          </article>
+          <article class="dashboard-card">
+            <span>CLASSEMENT</span>
+            <strong>—</strong>
+            <small>Position en championnat</small>
+          </article>
+          <article class="dashboard-card">
+            <span>BUDGET</span>
+            <strong>—</strong>
+            <small>Finances du club</small>
+          </article>
+        </div>
 
-        <!-- =================================
-             FUTUR ÉCRAN DE CRÉATION DE CLUB
-        ================================== -->
+        <div class="management-grid">
+          <button onclick="showScreen('squad')">EFFECTIF <span>→</span></button>
+          <button onclick="showScreen('transfers')">MERCATO <span>→</span></button>
+          <button onclick="showScreen('competitions')">COMPÉTITIONS <span>→</span></button>
+          <button onclick="showScreen('stats')">STATISTIQUES <span>→</span></button>
+        </div>
+      </section>
 
-        <section class="game-screen" id="createClubScreen" hidden>
+      <!-- RUBRIQUES DE GESTION -->
+      <section id="squad" class="screen">
+        <div class="page-heading"><span class="eyebrow">CLUB MANAGEMENT</span><h1>MON <span class="gold">EFFECTIF.</span></h1><p>Gestion des joueurs et des compositions.</p></div>
+        <div class="empty-state">L'effectif sera chargé avec les données des joueurs dans une prochaine étape.</div>
+        <button class="back-button" onclick="showScreen('dashboard')">← TABLEAU DE BORD</button>
+      </section>
 
-            <header class="game-header">
+      <section id="transfers" class="screen">
+        <div class="page-heading"><span class="eyebrow">CLUB MANAGEMENT</span><h1>LE <span class="gold">MERCATO.</span></h1><p>Recrute, négocie et construis ton équipe.</p></div>
+        <div class="empty-state">Le marché des transferts sera développé dans une prochaine étape.</div>
+        <button class="back-button" onclick="showScreen('dashboard')">← TABLEAU DE BORD</button>
+      </section>
 
-                <a href="#home" class="brand">
-                    CLUB<span>MASTER</span>
-                </a>
+      <section id="competitions" class="screen">
+        <div class="page-heading"><span class="eyebrow">FOOTBALL WORLD</span><h1>LES <span class="gold">COMPÉTITIONS.</span></h1><p>Championnats et coupes.</p></div>
+        <div class="empty-state">Les calendriers, matchs simulés et classements seront ajoutés dans le moteur de jeu.</div>
+        <button class="back-button" onclick="showScreen('dashboard')">← TABLEAU DE BORD</button>
+      </section>
 
-                <div class="game-header-label">
-                    CRÉATION DE CLUB
-                </div>
-
-                <button class="back-button" id="backCareerBtn2" type="button">
-                    ← RETOUR
-                </button>
-
-            </header>
-
-            <div class="career-content">
-
-                <div class="eyebrow">CREATE YOUR LEGACY</div>
-
-                <h2>VOTRE CLUB. VOTRE HISTOIRE.</h2>
-
-                <p class="career-description">
-                    L'atelier de création de club sera développé
-                    dans la prochaine étape.
-                </p>
-
-                <div class="placeholder-panel">
-                    <div class="placeholder-icon">✦</div>
-                    <h3>FONDEZ VOTRE PROPRE CLUB</h3>
-                    <p>
-                        Nom, logo, couleurs, stade, budget et effectif.
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
+      <section id="stats" class="screen">
+        <div class="page-heading"><span class="eyebrow">CLUB ANALYTICS</span><h1>LES <span class="gold">STATISTIQUES.</span></h1><p>Analyse les performances de ton club.</p></div>
+        <div class="empty-state">Les statistiques seront alimentées par les matchs simulés.</div>
+        <button class="back-button" onclick="showScreen('dashboard')">← TABLEAU DE BORD</button>
+      </section>
 
     </main>
 
+    <footer>
+      <span>CLUBMASTER <b>© 2026</b></span>
+      <span>BUILD YOUR LEGACY.</span>
+    </footer>
+  </div>
 
-    <!-- JAVASCRIPT -->
-
-    <script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
-```
+
