@@ -1,289 +1,389 @@
 
-/* =========================================
-   CLUBMASTER — PREMIUM STADIUM INTERFACE
-   BLACK & GOLD EDITION
-========================================= */
+/* =====================================================
+   CLUBMASTER — OFFICIAL GAME INTERFACE
+   BLACK & GOLD — VERSION 1.0
+===================================================== */
+
+/* 01 — VARIABLES */
 
 :root {
-  --black: #050505;
-  --panel: #101010;
-  --gold: #d9ad50;
-  --gold-light: #ffe09a;
-  --white: #f5f5f5;
-  --muted: #a4a4a4;
-  --border: rgba(217, 173, 80, .42);
+    --black: #050505;
+    --black-soft: #0b0b0b;
+    --black-panel: #111111;
+    --gold: #d6a943;
+    --gold-light: #f5d17b;
+    --gold-dark: #916b25;
+    --white: #f5f5f5;
+    --grey: #a4a4a4;
+    --border: rgba(214, 169, 67, 0.45);
 }
 
+/* 02 — RESET */
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  min-height: 100%;
-  background: var(--black);
+    width: 100%;
+    min-height: 100%;
+    background: var(--black);
 }
 
 body {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at center, #171717 0%, #050505 75%);
-  color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #191919 0%,
+            #090909 55%,
+            #020202 100%
+        );
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-/* MAIN STAGE */
+/* 03 — MAIN GAME SCREEN */
 
 .stage {
-  position: relative;
-  width: min(100vw, 179.9vh);
-  aspect-ratio: 1648 / 916;
-  overflow: hidden;
-  isolation: isolate;
-  background: #080808;
-  box-shadow:
-    0 0 80px rgba(0, 0, 0, .9),
-    0 0 30px rgba(217, 173, 80, .08);
+    position: relative;
+    isolation: isolate;
+    width: min(100vw, 179.91266vh);
+    width: min(100vw, 179.91266svh);
+    aspect-ratio: 1648 / 916;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #080808;
+    box-shadow:
+        0 0 40px rgba(0, 0, 0, 0.8),
+        0 0 100px rgba(0, 0, 0, 0.55);
 }
 
-/* STADIUM IMAGE */
+/* 04 — STADIUM BACKGROUND */
 
 .stage > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  z-index: -1;
-  transition: transform 8s ease;
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
-.stage:hover > img {
-  transform: scale(1.012);
+/* Subtle cinematic lighting */
+
+.stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.10),
+            transparent 70%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.08),
+            transparent 25%
+        );
 }
 
-/* SUBTLE CINEMATIC OVERLAY */
-
-.stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0, 0, 0, .12),
-      transparent 65%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(0, 0, 0, .12),
-      transparent 28%
-    );
-}
-
-/* INTERACTIVE MENU BUTTONS */
+/* 05 — MENU BUTTONS */
 
 .hotspot {
-  position: absolute;
-  z-index: 2;
-  top: 63.7%;
-  height: 10.4%;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  background: transparent;
-  cursor: pointer;
-  transition:
-    background .25s ease,
-    border-color .25s ease,
-    box-shadow .25s ease,
-    transform .25s ease;
-  -webkit-tap-highlight-color: transparent;
+    position: absolute;
+    z-index: 2;
+    top: 63.7%;
+    height: 10.4%;
+    display: block;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        transform 220ms ease;
 }
 
-.hotspot:hover {
-  border: 2px solid var(--gold-light);
-  background: rgba(224, 177, 69, .12);
-  box-shadow:
-    0 0 12px rgba(255, 207, 100, .65),
-    0 0 35px rgba(217, 173, 80, .3),
-    inset 0 0 18px rgba(217, 173, 80, .12);
-  transform: translateY(-3px);
-}
-
-.hotspot:active {
-  transform: translateY(0) scale(.985);
-  background: rgba(224, 177, 69, .2);
-}
-
-.hotspot:focus-visible {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 3px;
-}
+/* New career */
 
 .new-career {
-  left: 4.5%;
-  width: 21.2%;
+    left: 4.5%;
+    width: 21.2%;
 }
+
+/* Load game */
 
 .load-game {
-  left: 26.9%;
-  width: 18.8%;
+    left: 26.9%;
+    width: 18.8%;
 }
+
+/* Game news */
 
 .news {
-  left: 46.9%;
-  width: 18.5%;
+    left: 46.9%;
+    width: 18.5%;
 }
 
-/* MODAL BACKGROUND */
+/* Hover effect */
+
+.hotspot:hover {
+    border-color: var(--gold-light);
+
+    background: rgba(222, 177, 75, 0.13);
+
+    box-shadow:
+        0 0 10px rgba(245, 209, 123, 0.65),
+        0 0 25px rgba(214, 169, 67, 0.35),
+        inset 0 0 16px rgba(214, 169, 67, 0.10);
+
+    transform: translateY(-2px);
+}
+
+/* Keyboard navigation */
+
+.hotspot:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+/* Click feedback */
+
+.hotspot:active {
+    transform: scale(0.985);
+    background: rgba(222, 177, 75, 0.22);
+}
+
+/* 06 — MODAL OVERLAY */
 
 .modal {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: none;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  background: rgba(0, 0, 0, .86);
-  backdrop-filter: blur(9px);
-  animation: fadeIn .25s ease;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(0, 0, 0, 0.86);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
 }
 
 .modal.open {
-  display: flex;
+    display: flex;
+    animation: overlayFade 220ms ease forwards;
 }
 
-/* MODAL PANEL */
+/* 07 — MODAL WINDOW */
 
 .modal-content {
-  position: relative;
-  width: min(520px, 90%);
-  padding: 44px 38px;
-  overflow: hidden;
-  text-align: center;
-  background:
-    linear-gradient(145deg, #191919, #090909);
-  border: 1px solid var(--gold);
-  box-shadow:
-    0 0 0 1px rgba(217, 173, 80, .1),
-    0 20px 70px rgba(0, 0, 0, .85),
-    0 0 35px rgba(217, 173, 80, .1);
-  animation: modalAppear .3s ease;
+    position: relative;
+    width: min(520px, 100%);
+    padding: 42px 38px;
+
+    overflow: hidden;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #181818 0%,
+            #0d0d0d 55%,
+            #080808 100%
+        );
+
+    border: 1px solid var(--gold-dark);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(214, 169, 67, 0.10);
+
+    animation: windowAppear 280ms ease forwards;
 }
+
+/* Gold top line */
 
 .modal-content::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 15%;
-  width: 70%;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--gold-light),
-    transparent
-  );
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold-light),
+        transparent
+    );
 }
+
+/* Modal title */
 
 .modal-content h2 {
-  margin-bottom: 20px;
-  color: var(--gold-light);
-  font-size: clamp(20px, 2vw, 28px);
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+    margin-bottom: 20px;
+
+    color: var(--gold-light);
+
+    font-size: clamp(20px, 2.2vw, 27px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.3;
 }
+
+/* Modal description */
 
 .modal-content p {
-  color: #c3c3c3;
-  font-size: 14px;
-  line-height: 1.8;
+    color: #c1c1c1;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
 }
 
-/* GOLD ACTION BUTTON */
+/* 08 — MODAL BUTTON */
 
 .close {
-  margin-top: 30px;
-  padding: 14px 30px;
-  border: 1px solid var(--gold);
-  background: linear-gradient(
-    135deg,
-    #f0cd79,
-    #c18b2d
-  );
-  color: #090909;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-  cursor: pointer;
-  transition: all .25s ease;
+    display: inline-block;
+
+    margin-top: 30px;
+    padding: 14px 32px;
+
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+
+    background: linear-gradient(
+        135deg,
+        #f0cd79,
+        #c39439
+    );
+
+    color: #080808;
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background 200ms ease,
+        box-shadow 200ms ease,
+        transform 200ms ease;
 }
 
 .close:hover {
-  background: var(--gold-light);
-  box-shadow: 0 0 25px rgba(217, 173, 80, .4);
-  transform: translateY(-2px);
+    background: var(--gold-light);
+
+    box-shadow:
+        0 0 15px rgba(245, 209, 123, 0.4);
+
+    transform: translateY(-2px);
 }
 
-/* ANIMATIONS */
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.close:active {
+    transform: scale(0.97);
 }
 
-@keyframes modalAppear {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.close:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
 }
 
-/* RESPONSIVE */
+/* 09 — ANIMATIONS */
+
+@keyframes overlayFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes windowAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 10 — RESPONSIVE */
+
+@media (max-aspect-ratio: 1648 / 916) {
+    .stage {
+        width: 100vw;
+        height: auto;
+    }
+}
 
 @media (max-width: 700px) {
-  body {
-    overflow: auto;
-    align-items: flex-start;
-  }
+    body {
+        overflow: auto;
+        align-items: flex-start;
+    }
 
-  .stage {
-    width: 100vw;
-    min-width: 320px;
-  }
+    .stage {
+        width: 100vw;
+        min-width: 320px;
+    }
 
-  .hotspot {
-    border-radius: 4px;
-  }
+    .modal {
+        padding: 16px;
+    }
 
-  .modal-content {
-    padding: 30px 22px;
-  }
+    .modal-content {
+        padding: 30px 22px;
+    }
+
+    .modal-content p {
+        font-size: 13px;
+    }
 }
+
+/* 11 — REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
+
